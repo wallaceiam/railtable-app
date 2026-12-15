@@ -32,14 +32,52 @@ function runPlanner(params){
 }
 const now=new Date()
 const today=now.toLocaleDateString('sv-SE',{timeZone:'Europe/London'})
-time.value=now.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+const londonTime=d=>d.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+time.value=londonTime(now)
 date.min=start;date.max=end;date.value=today<start?start:today>end?end:today
 const pretty=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'})
 function update(){
  $('#dateText').textContent=date.value?pretty(date.value):'Choose date'
- $('#timeText').textContent=time.value
 }
-date.oninput=time.oninput=update;update()
+date.oninput=update
+update()
+function normaliseTime(){
+ const digits=time.value.replace(':','').padStart(4,'0')
+ time.value=digits.slice(0,2)+':'+digits.slice(2)
+}
+time.onfocus=()=>time.select()
+time.oninput=()=>{
+ if(time.validity.valid && time.value.replace(':','').length===4)search()
+}
+time.onchange=()=>{
+ if(!time.validity.valid)return
+ const short=time.value.replace(':','').length===3
+ normaliseTime()
+ if(short)search()
+}
+$('#pickTime').onclick=()=>{
+ const initial=time.validity.valid?time.value:londonTime(new Date())
+ const digits=initial.replace(':','').padStart(4,'0')
+ show('Depart after',`
+  <div class="timeOptions">
+   <label>Hour<select id="hour"></select></label>
+   <label>Minute<select id="minute"></select></label>
+   <button id="now" type="button">Now</button>
+   <button id="applyTime" class="primary" type="button">Apply</button>
+  </div>`)
+ for(const [id,count,current] of [['hour',24,digits.slice(0,2)],['minute',60,digits.slice(2)]]){
+  const select=$('#'+id)
+  for(let i=0;i<count;i++)select.add(new Option(pad(i),pad(i)))
+  select.value=current
+ }
+ function apply(value){
+  dialog.close()
+  time.value=value
+  search()
+ }
+ $('#applyTime').onclick=()=>apply($('#hour').value+':'+$('#minute').value)
+ $('#now').onclick=()=>apply(londonTime(new Date()))
+}
 const codes=Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b]))
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
 const match=s=>codes.find(c=>c===s.trim().toUpperCase())||codes.find(c=>norm(names[c])===norm(s))
@@ -221,6 +259,7 @@ async function search(){
  const a=match(from.value),b=match(to.value)
  $('#error').textContent=!a||!b?'Choose a station name or three-letter station code.':a===b?'Choose two different stations.':''
  if($('#error').textContent||!$('form').reportValidity())return
+ normaliseTime()
  route=a+'/'+b;day=date.value;fill(route);mark()
  try{localStorage.railtableLastRoute=route}catch{}
  const [h,m]=time.value.split(':').map(Number)

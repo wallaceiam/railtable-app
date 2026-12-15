@@ -82,3 +82,12 @@ article .preview{justify-content:center;background:var(--blue);color:white}
 #offline{text-align:center;font-size:13px;color:var(--muted);margin:-14px auto 20px}#offline button{display:inline;color:var(--blue)}
 
 @media(max-width:410px){nav strong{font-size:17px}nav button{padding-inline:4px;gap:4px}}
+
+.departure{padding-right:42px}
+#time{font-variant-numeric:tabular-nums;cursor:text}
+#pickTime{position:absolute;right:0;top:0;height:100%;width:42px;color:var(--muted)}
+#pickTime:hover{color:var(--blue)}
+.timeOptions{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.timeOptions label{color:var(--muted);font-size:14px}
+.timeOptions select{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:20px;color:var(--ink)}
+.timeOptions button{width:100%;justify-content:center;min-height:44px}
