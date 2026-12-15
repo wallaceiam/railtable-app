@@ -30,7 +30,9 @@ function runPlanner(params){
   worker.postMessage({id:request,query:params.toString(),meta})
  })
 }
-const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/London'})
+const now=new Date()
+const today=now.toLocaleDateString('sv-SE',{timeZone:'Europe/London'})
+time.value=now.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
 date.min=start;date.max=end;date.value=today<start?start:today>end?end:today
 const pretty=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'})
 function update(){
@@ -220,6 +222,7 @@ async function search(){
  $('#error').textContent=!a||!b?'Choose a station name or three-letter station code.':a===b?'Choose two different stations.':''
  if($('#error').textContent||!$('form').reportValidity())return
  route=a+'/'+b;day=date.value;fill(route);mark()
+ try{localStorage.railtableLastRoute=route}catch{}
  const [h,m]=time.value.split(':').map(Number)
  $('#results').hidden=false;$('#pager').style.display='none'
  $('.toolbar h2').innerHTML=esc(names[a])+icon('arrow')+esc(names[b])
@@ -251,7 +254,10 @@ async function refresh(){
 }
 $('form').onsubmit=e=>{e.preventDefault();search()}
 filter.onchange=search
-fill('PET/BFR');search()
+const lastPair=(localStorage.railtableLastRoute||'').split('/')
+const validPair=lastPair.length===2&&lastPair[0]!==lastPair[1]&&lastPair.every(code=>Object.hasOwn(names,code))
+fill(validPair?lastPair.join('/'):'PET/BFR')
+search()
 
 const offline=$('#offline')
 if('serviceWorker' in navigator){
