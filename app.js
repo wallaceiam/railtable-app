@@ -45,7 +45,27 @@ function normaliseTime(){
  const digits=time.value.replace(':','').padStart(4,'0')
  time.value=digits.slice(0,2)+':'+digits.slice(2)
 }
-time.onfocus=()=>time.select()
+// WebKit can collapse a focus selection after click. Select again after
+// that click, unless the user has already started editing.
+let firstTap=false, selectionTimer
+time.onfocus=()=>{
+ firstTap=true
+ time.select()
+}
+time.onclick=()=>{
+ if(!firstTap)return
+ firstTap=false
+ selectionTimer=setTimeout(()=>{selectionTimer=null;time.select()},0)
+}
+time.onblur=()=>clearTimeout(selectionTimer)
+time.onbeforeinput=event=>{
+ if(firstTap||selectionTimer){
+  clearTimeout(selectionTimer)
+  selectionTimer=null
+  firstTap=false
+  if(event.inputType.startsWith('insert'))time.select()
+ }
+}
 time.oninput=()=>{
  if(time.validity.valid && time.value.replace(':','').length===4)search()
 }
@@ -301,21 +321,18 @@ search()
 const offline=$('#offline')
 if('serviceWorker' in navigator){
  const status=()=>{offline.textContent='Available offline · Timetable ends '+pretty(end)+' '+end.slice(0,4)}
- navigator.serviceWorker.addEventListener('controllerchange',status)
- if(navigator.serviceWorker.controller)status()
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
-  function notify(){
-   if(reg.waiting)offline.textContent='New timetable available. Close all Railtable tabs and reopen to update.'
-  }
-  notify()
-  reg.onupdatefound=()=>{
-   const installing=reg.installing
-   installing?.addEventListener('statechange',()=>{
-    if(installing.state==='installed')notify()
-    if(installing.state==='redundant'&&!navigator.serviceWorker.controller)
-     offline.textContent='Offline timetable unavailable. Reload when connected.'
-   })
-  }
- }).catch(()=>{if(!navigator.serviceWorker.controller)offline.textContent='Offline storage unavailable.'})
+ const returning=Boolean(navigator.serviceWorker.controller)
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!returning)return status()
+  offline.textContent='Railtable has been updated. '
+  const reload=document.createElement('button')
+  reload.textContent='Reload now'
+  reload.onclick=()=>location.reload()
+  offline.append(reload)
+ })
+ if(returning)status()
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{
+  if(!returning)offline.textContent='Offline storage unavailable.'
+ })
 }
 if(today>end)$('#error').textContent='This timetable has expired. Reconnect to download an update.'
