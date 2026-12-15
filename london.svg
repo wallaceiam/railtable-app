@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 110" fill="none" stroke-linejoin="round">
+<defs>
+<pattern id="arch" width="42" height="32" patternUnits="userSpaceOnUse" y="85"><path d="M0 32V0H42V32H38V24a17 17 0 0 0-34 0v8" fill="#b5d0fb"/></pattern>
+<g id="car"><rect width="92" height="18" rx="2" fill="#2063cf"/><path stroke="#fff" stroke-width="6" stroke-dasharray="9 2" d="M4 7H89"/><path stroke="#8cbbff" stroke-width="6" d="M20 3V16M72 3V16"/><path stroke="#113e88" stroke-width="3" d="M6 19h12m56 0h12"/></g>
+<g id="tree" fill="#9dbfee"><path d="M0 0v25" stroke="#93baf1" stroke-width="2"/><circle r="8"/><circle cx="-6" cy="5" r="6"/><circle cx="5" cy="4" r="7"/></g>
+</defs>
+<path fill="#deebff" d="M52 81V54h27V43h8V32h14v30h11V46h18v9h28V37h9V23h23v21h8v-8h12v18h21V45h10V35h22v13h27v-9h12V25h18v28h27V33h36v21h22V36h8V25h17v29h41V32h13v12h17V28h11v21h23v14h16v18"/>
+<g fill="#b6d2fb"><path d="M102 70V51h26v-5h4v5h25v19M207 68V48h7v-9h14v29M236 69l11-65 6 65m2 0-5-54 12 54M282 68V34l30 7v27M320 66V46h20v20M401 65q0-32 14-44 14 12 14 44M444 67V49h13V21h17v46M491 67V42h8V31h13v36"/>
+<path d="M350 64V44h5V34h4q0-15 13-19V9h5v6q13 4 13 19h4v10h5v20"/><path stroke="#b6d2fb" stroke-width="2" d="M374.5 14V3m-3 3h6M166 54V13m-28 9 57-6m-43 5v11m-2-11 16-8 19 4"/>
+</g><path stroke="white" stroke-width="2" d="M356 35h37m-39 10h42m-34-7v5m5-5v5m5-5v5m5-5v5m5-5v5m5-5v5M460 23v43m5-43v43m5-43v43"/>
+<use href="#tree" x="69" y="64"/><use href="#tree" x="88" y="58"/><use href="#tree" x="535" y="57"/><use href="#tree" x="554" y="63"/>
+<path fill="url(#arch)" d="M5 85h565v25H5z"/><path stroke="#729edf" stroke-width="3" d="M0 84h570"/>
+<g transform="translate(0 61)"><use href="#car" x="181"/><use href="#car" x="275"/><use href="#car" x="369"/>
+<g id="nose"><path fill="#2063cf" d="M179 0H118Q108 0 87 14q-3 4 5 4h87z"/><path fill="#123f8b" d="M115 2h10l-10 7H99z"/><path stroke="#fff" stroke-width="6" stroke-dasharray="9 2" d="M128 7h44"/><path stroke="#8cbbff" stroke-width="6" d="M151 3V16"/><path stroke="#113e88" stroke-width="3" d="M111 19h12m36 0h12"/></g>
+<use href="#nose" transform="translate(642) scale(-1 1)"/></g>
+<path stroke="#a4c3f4" stroke-width="1.5" d="M30 30q5-1 7 3 2-5 8-5m9-8q4-1 6 2 1-4 6-5m239-5q5 0 6 3 3-4 8-4"/></svg>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railtable · Train times</title>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="data:,">
+<header><nav><strong><svg width="38" height="34" viewBox="0 0 38 34" fill="#1759d7"><path d="M1 28 14 6h16q10 0 5 9l-3 5H17l-5 8zm18-16-2 4h11l2-4z" fill-rule="evenodd"/><path d="m18 23 12 0-3 5H15z"/></svg>Railtable</strong><button id="saved"><i data-i="bookmark"></i>Saved routes</button><button aria-label="About Railtable" id="about"><i data-i="info"></i></button></nav></header>
+<main>
+<section class="intro"><h1>Train timetable</h1></section>
+<form>
+<div class="field station"><label for="from">From</label><input id="from" autocomplete="off" required><div hidden></div></div>
+<button id="swap" type="button" aria-label="Swap stations"><i data-i="swap"></i></button>
+<div class="field station"><label for="to">To</label><input id="to" autocomplete="off" required><div hidden></div></div>
+<label class="field picker"><span>Date</span><b id="dateText"></b><i data-i="calendar"></i><input id="date" type="date" required aria-label="Journey date"></label>
+<label class="field picker"><span>Depart after</span><b id="timeText"></b><i data-i="clock"></i><input id="time" type="time" value="08:00" required aria-label="Depart after"></label>
+<button class="primary"><i data-i="search"></i>Search</button>
+</form>
+<p id="error" role="alert"></p>
+<section id="results" hidden>
+<div class="toolbar"><div><h2></h2><button id="save" aria-label="Save route"><i data-i="bookmark"></i></button></div>
+<button id="manage">Hidden routes</button>
+<label class="filter"><i data-i="filter"></i><select id="changes" aria-label="Maximum changes"><option value="1">Up to 1 change</option><option value="4">Up to 4 changes</option><option value="0">Direct only</option></select></label></div>
+<div id="board" aria-live="polite"></div>
+<div id="pager"><button id="earlier"><i data-i="left"></i>Earlier</button><span></span><button id="later">Later<i data-i="right"></i></button></div>
+</section>
+<footer><i data-i="info"></i>Scheduled times and platforms may change. A dash means no platform is listed or no change is needed.</footer><div id="offline" role="status"></div>
+</main>
+<dialog><button aria-label="Close" id="close">×</button><article></article></dialog>
+<script type="module" src="./app.js"></script></html>
