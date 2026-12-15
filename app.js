@@ -320,7 +320,7 @@ search()
 
 const offline=$('#offline')
 if('serviceWorker' in navigator){
- const status=()=>{offline.textContent='Available offline · Timetable ends '+pretty(end)+' '+end.slice(0,4)}
+ const status=()=>{offline.textContent='Available offline · Updated '+pretty(meta.updated)+' · Timetable ends '+pretty(end)+' '+end.slice(0,4)}
  const returning=Boolean(navigator.serviceWorker.controller)
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(!returning)return status()
