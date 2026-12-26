@@ -147,8 +147,48 @@ $('#save').onclick=()=>{
  localStorage.railtable=JSON.stringify(saved);mark()
 }
 function fill(r){const [a,b]=r.split('/');from.value=names[a];to.value=names[b]}
+const validRoute=r=>{
+ const codes=r.split('/')
+ return codes.length===2&&codes[0]!==codes[1]&&codes.every(c=>Object.hasOwn(names,c))
+}
+let morning=localStorage.railtableCommute||''
+if(!validRoute(morning))morning=''
+const evening=()=>morning.split('/').reverse().join('/')
+const commuteAt=d=>londonTime(d)<'12:00'?morning:evening()
+const onCommute=r=>morning&&(r===morning||r===evening())
+function openCommute(){
+ const current=new Date()
+ const ukDay=current.toLocaleDateString('sv-SE',{timeZone:'Europe/London'})
+ date.value=ukDay<start?start:ukDay>end?end:ukDay
+ update()
+ time.value=londonTime(current)
+ fill(commuteAt(current))
+ dialog.close()
+ search()
+}
 $('#saved').onclick=()=>{
  show('Saved routes',saved.length?'':'<p>Use the bookmark beside a route to save it here.</p>')
+ const action=(label,click)=>{
+  const button=document.createElement('button')
+  button.textContent=label
+  button.onclick=click
+  $('article').append(button)
+ }
+ $('article').insertAdjacentHTML('beforeend','<h3>Daily commute</h3><p>Opens in reverse from noon UK time. Other routes stay as selected.</p>')
+ const label=r=>r.replace('/',' → ')
+ if(morning){
+  action('AM '+label(morning)+' · PM '+label(evening()),openCommute)
+  action('Remove commute',()=>{
+   localStorage.removeItem('railtableCommute')
+   morning=''
+   dialog.close()
+  })
+ }
+ if(route&&route!==morning)action((morning?'Replace':'Set')+' AM journey: '+label(route),()=>{
+  localStorage.railtableCommute=morning=route
+  openCommute()
+ })
+ if(saved.length)$('article').insertAdjacentHTML('beforeend','<h3>Bookmarks</h3>')
  for(const r of saved){
   const btn=document.createElement('button')
   btn.textContent=r.split('/').map(c=>names[c]).join(' → ')
@@ -313,10 +353,17 @@ async function refresh(){
 }
 $('form').onsubmit=e=>{e.preventDefault();search()}
 filter.onchange=search
-const lastPair=(localStorage.railtableLastRoute||'').split('/')
-const validPair=lastPair.length===2&&lastPair[0]!==lastPair[1]&&lastPair.every(code=>Object.hasOwn(names,code))
-fill(validPair?lastPair.join('/'):'PET/BFR')
+const lastRoute=localStorage.railtableLastRoute||''
+fill(onCommute(lastRoute)?commuteAt(now):validRoute(lastRoute)?lastRoute:'PET/BFR')
 search()
+const period=d=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/London'})+(londonTime(d)<'12:00'?'AM':'PM')
+let lastPeriod=period(now)
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return
+ const current=period(new Date())
+ if(current!==lastPeriod&&onCommute(route)&&!dialog.open&&match(from.value)+'/'+match(to.value)===route)openCommute()
+ lastPeriod=current
+})
 
 const offline=$('#offline')
 if('serviceWorker' in navigator){

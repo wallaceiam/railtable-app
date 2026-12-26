@@ -91,3 +91,4 @@ article .preview{justify-content:center;background:var(--blue);color:white}
 .timeOptions label{color:var(--muted);font-size:14px}
 .timeOptions select{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:20px;color:var(--ink)}
 .timeOptions button{width:100%;justify-content:center;min-height:44px}
+article h3{margin:20px 0 8px;font-size:1rem}
